@@ -16,6 +16,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg imagemagick
       - name: Install python packages
         run: pip install -r requirements.txt
+      - name: Download Hindi font
+        run: |
+          mkdir -p fonts
+          curl -L -o fonts/NotoSansDevanagari-Bold.ttf "https://github.com/notofonts/notofonts.github.io/raw/main/fonts/NotoSansDevanagari/hinted/ttf/NotoSansDevanagari-Bold.ttf"
       - name: Run bot
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
