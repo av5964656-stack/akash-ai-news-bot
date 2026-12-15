@@ -1,0 +1,26 @@
+name: daily-news-videos
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg imagemagick
+      - name: Install python packages
+        run: pip install -r requirements.txt
+      - name: Run bot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: output/
