@@ -1,0 +1,7 @@
+feedparser
+requests
+edge-tts
+moviepy==1.0.3
+pillow
+google-generativeai
+numpy
