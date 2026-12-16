@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 from moviepy.editor import (ImageClip, AudioFileClip, CompositeVideoClip,
                             concatenate_videoclips)
 
-genai.configure(api_key=os.environ["GEMINI_API_KEY"])
+genai.configure(api_key=os.environ["OPENROUTER_API_KEY"])
 MODEL = genai.GenerativeModel("gemini-2.5-flash")
 VOICE = "hi-IN-MadhurNeural"
 FONT = "fonts/NotoSansDevanagari-Bold.ttf"
