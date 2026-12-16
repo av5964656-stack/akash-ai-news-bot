@@ -3,11 +3,9 @@ import requests
 import json
 import time
 
-OPENROUTER_API_KEY =
-os.environ.get("OPENROUTER_API_KEY")
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY")
 
-MODEL =
-"meta-llama/llama-3.3-70b-instruct"
+MODEL = "meta-llama/llama-3.3-70b-instruct"
 
 
 def ask_json(prompt):
